@@ -30,12 +30,14 @@
                     Main Menu
                 </p>
 
+                <!-- Dashboard -->
                 <a href="{{ route('dashboard') }}"
                     class="block rounded-lg px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('dashboard') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
                     Dashboard
                 </a>
 
+                <!-- Business Modules -->
                 <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
                     Products <span class="float-right text-xs">Coming soon</span>
                 </div>
@@ -52,8 +54,27 @@
                     Reports <span class="float-right text-xs">Coming soon</span>
                 </div>
 
+                <!-- Admin Only Menu -->
+                @if (auth()->user()->role === 'admin')
+                    <p class="mb-3 mt-8 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                        Administration
+                    </p>
+
+                    <a href="{{ route('admin.index') }}"
+                        class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                        {{ request()->routeIs('admin.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
+                        Admin Panel
+                    </a>
+
+                    <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
+                        User Management
+                        <span class="float-right text-xs">Coming soon</span>
+                    </div>
+                @endif
+
             </nav>
 
+            <!-- Logged-in User -->
             <div class="border-t border-gray-700 p-4">
                 <p class="text-xs text-gray-400">
                     Logged in as
@@ -65,6 +86,10 @@
 
                 <p class="truncate text-xs text-gray-400">
                     {{ auth()->user()->email }}
+                </p>
+
+                <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    {{ auth()->user()->role }}
                 </p>
             </div>
 
@@ -123,6 +148,19 @@
                     <span class="shrink-0 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-400">
                         Reports
                     </span>
+
+                    <!-- Mobile Admin Only Menu -->
+                    @if (auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.index') }}"
+                            class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium
+                            {{ request()->routeIs('admin.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700' }}">
+                            Admin Panel
+                        </a>
+
+                        <span class="shrink-0 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-400">
+                            User Management
+                        </span>
+                    @endif
 
                 </nav>
 

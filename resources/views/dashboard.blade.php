@@ -1,99 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Nexa Business</title>
+@section('title', 'Dashboard')
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+@section('page-heading', 'Dashboard')
 
-<body class="min-h-screen bg-gray-100">
+@section('content')
 
-    <header class="bg-white shadow-sm">
-        <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-            <h1 class="text-2xl font-bold text-gray-900">
-                Nexa Business
-            </h1>
+    <!-- Welcome Section -->
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-gray-900">
+            Business Overview
+        </h1>
 
-            <div class="flex items-center gap-4">
-                <span class="text-sm text-gray-600">
-                    Welcome, {{ auth()->user()->name }}
-                </span>
+        <p class="mt-2 text-gray-500">
+            Manage your business activities from one place.
+        </p>
+    </div>
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
 
-                    <button type="submit"
-                        class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </header>
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-medium text-gray-500">
+                Total Products
+            </p>
 
-    <main class="mx-auto max-w-7xl px-6 py-10">
-
-        <div class="mb-8">
-            <h2 class="text-3xl font-bold text-gray-900">
-                Dashboard
+            <h2 class="mt-3 text-3xl font-bold text-gray-900">
+                0
             </h2>
 
-            <p class="mt-2 text-gray-600">
-                Welcome to your Nexa Business management platform.
+            <p class="mt-2 text-sm text-gray-400">
+                Products in your inventory
             </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-medium text-gray-500">
+                Total Customers
+            </p>
 
-            <div class="rounded-xl bg-white p-6 shadow-sm">
-                <h3 class="text-sm font-medium text-gray-500">
-                    Total Products
-                </h3>
+            <h2 class="mt-3 text-3xl font-bold text-gray-900">
+                0
+            </h2>
 
-                <p class="mt-3 text-3xl font-bold text-gray-900">0</p>
-            </div>
-
-            <div class="rounded-xl bg-white p-6 shadow-sm">
-                <h3 class="text-sm font-medium text-gray-500">
-                    Total Customers
-                </h3>
-
-                <p class="mt-3 text-3xl font-bold text-gray-900">0</p>
-            </div>
-
-            <div class="rounded-xl bg-white p-6 shadow-sm">
-                <h3 class="text-sm font-medium text-gray-500">
-                    Total Orders
-                </h3>
-
-                <p class="mt-3 text-3xl font-bold text-gray-900">0</p>
-            </div>
-
+            <p class="mt-2 text-sm text-gray-400">
+                Registered business customers
+            </p>
         </div>
 
-        <div class="mt-8 rounded-xl bg-white p-8 shadow-sm">
-            <h3 class="text-xl font-semibold text-gray-900">
-                Account Information
-            </h3>
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-medium text-gray-500">
+                Total Orders
+            </p>
 
-            <div class="mt-5 space-y-3 text-gray-600">
-                <p>
-                    <strong>Name:</strong>
+            <h2 class="mt-3 text-3xl font-bold text-gray-900">
+                0
+            </h2>
+
+            <p class="mt-2 text-sm text-gray-400">
+                Orders processed
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Account Information -->
+    <div class="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+
+        <h2 class="text-lg font-semibold text-gray-900">
+            Account Information
+        </h2>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+            <div>
+                <p class="text-sm text-gray-500">Full Name</p>
+
+                <p class="mt-1 font-medium text-gray-900">
                     {{ auth()->user()->name }}
                 </p>
+            </div>
 
-                <p>
-                    <strong>Email:</strong>
+            <div>
+                <p class="text-sm text-gray-500">Email Address</p>
+
+                <p class="mt-1 font-medium text-gray-900">
                     {{ auth()->user()->email }}
                 </p>
             </div>
+
         </div>
 
-    </main>
+    </div>
 
-</body>
-
-</html>
+@endsection

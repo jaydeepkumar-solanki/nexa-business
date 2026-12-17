@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\CustomerController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,6 +19,7 @@ Route::middleware(['auth'])->group(function () {
         ->middleware('role:admin')
         ->name('admin.index');
 
+    // User Management
     Route::get('/admin/users', [UserController::class, 'index'])
         ->middleware('role:admin')
         ->name('admin.users.index');
@@ -42,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
         ->middleware('role:admin')
         ->name('admin.users.destroy');
 
+    // Product Management
     Route::get('/admin/products', [ProductController::class, 'index'])
         ->middleware('role:admin')
         ->name('admin.products.index');
@@ -65,4 +68,29 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/admin/products/{product}', [ProductController::class, 'destroy'])
         ->middleware('role:admin')
         ->name('admin.products.destroy');
+
+    // Customer Management
+    Route::get('/admin/customers', [CustomerController::class, 'index'])
+        ->middleware('role:admin')
+        ->name('admin.customers.index');
+
+    Route::get('/admin/customers/create', [CustomerController::class, 'create'])
+        ->middleware('role:admin')
+        ->name('admin.customers.create');
+
+    Route::post('/admin/customers', [CustomerController::class, 'store'])
+        ->middleware('role:admin')
+        ->name('admin.customers.store');
+
+    Route::get('/admin/customers/{customer}/edit', [CustomerController::class, 'edit'])
+        ->middleware('role:admin')
+        ->name('admin.customers.edit');
+
+    Route::put('/admin/customers/{customer}', [CustomerController::class, 'update'])
+        ->middleware('role:admin')
+        ->name('admin.customers.update');
+
+    Route::delete('/admin/customers/{customer}', [CustomerController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('admin.customers.destroy');
 });

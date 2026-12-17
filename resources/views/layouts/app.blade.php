@@ -42,9 +42,13 @@
                     Products <span class="float-right text-xs">Coming soon</span>
                 </div>
 
-                <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
-                    Customers <span class="float-right text-xs">Coming soon</span>
-                </div>
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.customers.index') }}"
+                        class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                        {{ request()->routeIs('admin.customers.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
+                        Customers
+                    </a>
+                @endif
 
                 <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
                     Orders <span class="float-right text-xs">Coming soon</span>
@@ -138,9 +142,13 @@
                         Products
                     </span>
 
-                    <span class="shrink-0 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-400">
-                        Customers
-                    </span>
+                    @if (auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.customers.index') }}"
+                            class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium
+                            {{ request()->routeIs('admin.customers.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700' }}">
+                            Customers
+                        </a>
+                    @endif
 
                     <span class="shrink-0 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-400">
                         Orders

@@ -49,16 +49,34 @@
 
             </div>
 
-            <!-- Total Users -->
-            <div class="rounded-lg border border-gray-200 bg-white px-4 py-3">
-                <p class="text-xs font-medium text-gray-500">
-                    Total Users
-                </p>
+            <!-- Header Actions -->
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 
-                <p class="mt-1 text-xl font-bold text-gray-900">
-                    {{ number_format($users->total()) }}
-                </p>
+                <!-- Total Users -->
+                <div class="rounded-lg border border-gray-200 bg-white px-4 py-3">
+                    <p class="text-xs font-medium text-gray-500">
+                        Total Users
+                    </p>
+
+                    <p class="mt-1 text-xl font-bold text-gray-900">
+                        {{ number_format($users->total()) }}
+                    </p>
+                </div>
+
+                <!-- Add User Button -->
+                <a href="{{ route('admin.users.create') }}"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+
+                    Add User
+                </a>
+
             </div>
+
 
         </div>
 

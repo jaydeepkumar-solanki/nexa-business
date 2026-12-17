@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ProductController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,4 +41,28 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/admin/users/{user}', [UserController::class, 'destroy'])
         ->middleware('role:admin')
         ->name('admin.users.destroy');
+
+    Route::get('/admin/products', [ProductController::class, 'index'])
+        ->middleware('role:admin')
+        ->name('admin.products.index');
+
+    Route::get('/admin/products/create', [ProductController::class, 'create'])
+        ->middleware('role:admin')
+        ->name('admin.products.create');
+
+    Route::post('/admin/products', [ProductController::class, 'store'])
+        ->middleware('role:admin')
+        ->name('admin.products.store');
+
+    Route::get('/admin/products/{product}/edit', [ProductController::class, 'edit'])
+        ->middleware('role:admin')
+        ->name('admin.products.edit');
+
+    Route::put('/admin/products/{product}', [ProductController::class, 'update'])
+        ->middleware('role:admin')
+        ->name('admin.products.update');
+
+    Route::delete('/admin/products/{product}', [ProductController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('admin.products.destroy');
 });

@@ -66,10 +66,11 @@
                         Admin Panel
                     </a>
 
-                    <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
+                    <a href="{{ route('admin.users.index') }}"
+                        class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                        {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
                         User Management
-                        <span class="float-right text-xs">Coming soon</span>
-                    </div>
+                    </a>
                 @endif
 
             </nav>
@@ -157,9 +158,11 @@
                             Admin Panel
                         </a>
 
-                        <span class="shrink-0 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-400">
+                        <a href="{{ route('admin.users.index') }}"
+                            class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium
+                            {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700' }}">
                             User Management
-                        </span>
+                        </a>
                     @endif
 
                 </nav>

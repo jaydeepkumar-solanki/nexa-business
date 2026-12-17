@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\OrderController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -93,4 +94,29 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/admin/customers/{customer}', [CustomerController::class, 'destroy'])
         ->middleware('role:admin')
         ->name('admin.customers.destroy');
+
+    // Order Management
+    Route::get('/admin/orders', [OrderController::class, 'index'])
+        ->middleware('role:admin')
+        ->name('admin.orders.index');
+
+    Route::get('/admin/orders/create', [OrderController::class, 'create'])
+        ->middleware('role:admin')
+        ->name('admin.orders.create');
+
+    Route::post('/admin/orders', [OrderController::class, 'store'])
+        ->middleware('role:admin')
+        ->name('admin.orders.store');
+
+    Route::get('/admin/orders/{order}', [OrderController::class, 'show'])
+        ->middleware('role:admin')
+        ->name('admin.orders.show');
+
+    Route::get('/admin/orders/{order}/edit', [OrderController::class, 'edit'])
+        ->middleware('role:admin')
+        ->name('admin.orders.edit');
+
+    Route::put('/admin/orders/{order}', [OrderController::class, 'update'])
+        ->middleware('role:admin')
+        ->name('admin.orders.update');
 });

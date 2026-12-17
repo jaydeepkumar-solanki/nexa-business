@@ -115,6 +115,54 @@
             </div>
         </form>
 
+
+        <!-- Success Message -->
+        @if (session('success'))
+            <div id="success-message"
+                class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700 transition-opacity duration-500">
+                {{ session('success') }}
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const message = document.getElementById('success-message');
+
+                    if (message) {
+                        setTimeout(function() {
+                            message.classList.add('opacity-0');
+
+                            setTimeout(function() {
+                                message.remove();
+                            }, 500);
+                        }, 3000);
+                    }
+                });
+            </script>
+        @endif
+
+        @if (session('error'))
+            <div id="error-message"
+                class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 transition-opacity duration-500">
+                {{ session('error') }}
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const message = document.getElementById('error-message');
+
+                    if (message) {
+                        setTimeout(function() {
+                            message.classList.add('opacity-0');
+
+                            setTimeout(function() {
+                                message.remove();
+                            }, 500);
+                        }, 3000);
+                    }
+                });
+            </script>
+        @endif
+
         <!-- Users Table -->
         <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
@@ -154,6 +202,10 @@
 
                             <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 Joined Date
+                            </th>
+
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                Actions
                             </th>
 
                         </tr>
@@ -212,12 +264,40 @@
                                     {{ $user->created_at->format('d M Y') }}
                                 </td>
 
+                                <!-- Actions -->
+
+                                <td class="whitespace-nowrap px-6 py-4">
+                                    <div class="flex items-center gap-2">
+
+                                        <!-- Edit -->
+                                        <a href="{{ route('admin.users.edit', $user) }}"
+                                            class="inline-flex items-center rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700">
+                                            Edit
+                                        </a>
+
+                                        <!-- Delete -->
+                                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
+                                            onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                class="inline-flex items-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
                             </tr>
 
                         @empty
 
                             <tr>
-                                <td colspan="5" class="px-6 py-14 text-center">
+                                <td colspan="6" class="px-6 py-14 text-center">
 
                                     <p class="text-sm font-semibold text-gray-800">
                                         No users found

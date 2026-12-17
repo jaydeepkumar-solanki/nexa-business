@@ -210,16 +210,24 @@
                                     {{ $products->firstItem() + $loop->index }}
                                 </td>
 
+
                                 {{-- Product --}}
                                 <td class="whitespace-nowrap px-6 py-4">
 
                                     <div class="flex items-center gap-3">
 
-                                        {{-- Product Initial Avatar --}}
-                                        <div
-                                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-semibold uppercase text-indigo-700">
-                                            {{ mb_substr($product->name, 0, 1) }}
-                                        </div>
+                                        @if ($product->image)
+                                            {{-- Cloudinary Product Image --}}
+                                            <img src="{{ $product->image }}" alt="{{ $product->name }}"
+                                                class="h-10 w-10 shrink-0 rounded-full border border-gray-200 object-cover"
+                                                loading="lazy">
+                                        @else
+                                            {{-- Product Initial Avatar Fallback --}}
+                                            <div
+                                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-semibold uppercase text-indigo-700">
+                                                {{ mb_substr($product->name, 0, 1) }}
+                                            </div>
+                                        @endif
 
                                         <span class="text-sm font-medium text-gray-900">
                                             {{ $product->name }}
@@ -228,6 +236,7 @@
                                     </div>
 
                                 </td>
+
 
                                 {{-- SKU --}}
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">

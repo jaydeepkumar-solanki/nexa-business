@@ -13,6 +13,7 @@ class Product extends Model
         'price',
         'stock_quantity',
         'image',
+        'image_public_id',
         'status',
     ];
 

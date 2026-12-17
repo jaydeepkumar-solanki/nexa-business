@@ -32,7 +32,8 @@
         {{-- Form --}}
         <div class="rounded-xl border border-gray-200 bg-white p-6">
 
-            <form action="{{ route('admin.products.store') }}" method="POST" class="space-y-6">
+            <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data"
+                class="space-y-6">
                 @csrf
 
                 {{-- Product Name and SKU --}}
@@ -78,6 +79,26 @@
                         class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900">{{ old('description') }}</textarea>
 
                     @error('description')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Product Image --}}
+                <div>
+                    <label for="image" class="mb-2 block text-sm font-medium text-gray-700">
+                        Product Image
+                    </label>
+
+                    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp"
+                        class="block w-full rounded-lg border border-gray-300 bg-white text-sm text-gray-700
+                                file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-2.5
+                                file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200">
+
+                    <p class="mt-1 text-xs text-gray-500">
+                        Accepted formats: JPG, JPEG, PNG, WebP. Maximum file size: 2 MB.
+                    </p>
+
+                    @error('image')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>

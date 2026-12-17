@@ -32,7 +32,8 @@
         {{-- Form --}}
         <div class="rounded-xl border border-gray-200 bg-white p-6">
 
-            <form action="{{ route('admin.products.update', $product) }}" method="POST" class="space-y-6">
+            <form action="{{ route('admin.products.update', $product) }}" method="POST" enctype="multipart/form-data"
+                class="space-y-6">
 
                 @csrf
                 @method('PUT')
@@ -83,6 +84,41 @@
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
+
+                {{-- Product Image --}}
+                <div>
+                    <label for="image" class="mb-2 block text-sm font-medium text-gray-700">
+                        Product Image
+                    </label>
+
+                    {{-- Current Product Image --}}
+                    @if ($product->image)
+                        <div class="mb-4">
+                            <p class="mb-2 text-xs font-medium text-gray-500">
+                                Current Image
+                            </p>
+
+                            <img src="{{ $product->image }}" alt="{{ $product->name }}"
+                                class="h-24 w-24 rounded-xl border border-gray-200 object-cover">
+                        </div>
+                    @endif
+
+                    {{-- Replacement Image --}}
+                    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp"
+                        class="block w-full rounded-lg border border-gray-300 bg-white text-sm text-gray-700
+                        file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-2.5
+                        file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200">
+
+                    <p class="mt-1 text-xs text-gray-500">
+                        Select a new image only if you want to replace the current one.
+                        Accepted formats: JPG, JPEG, PNG, WebP. Maximum size: 2 MB.
+                    </p>
+
+                    @error('image')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
 
                 {{-- Price and Stock --}}
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">

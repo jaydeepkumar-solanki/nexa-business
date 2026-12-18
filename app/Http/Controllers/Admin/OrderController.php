@@ -249,6 +249,11 @@ class OrderController extends Controller
      */
     public function edit(Order $order): View
     {
+        // Prevent editing completed or cancelled orders.
+        if (in_array($order->status, ['completed', 'cancelled'], true)) {
+            abort(403, 'Completed or cancelled orders cannot be edited.');
+        }
+
         $order->load([
             'customer',
             'items.product',
@@ -297,7 +302,16 @@ class OrderController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
+
             $currentStatus = $lockedOrder->status;
+
+            // Prevent ALL modifications to completed or cancelled orders.
+            if (in_array($currentStatus, ['completed', 'cancelled'], true)) {
+                throw ValidationException::withMessages([
+                    'status' => 'Completed or cancelled orders cannot be edited.',
+                ]);
+            }
+
             $newStatus = $validated['status'];
 
             // Completed and cancelled orders cannot be reopened or changed.

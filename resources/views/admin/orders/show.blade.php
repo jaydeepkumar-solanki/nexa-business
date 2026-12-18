@@ -17,6 +17,21 @@
 
     <div class="mx-auto max-w-7xl space-y-6">
 
+        {{-- Success Notification --}}
+        @if (session('success'))
+            <div id="success-notification"
+                class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        {{-- Error Notification --}}
+        @if (session('error'))
+            <div id="error-notification" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {{ session('error') }}
+            </div>
+        @endif
+
         {{-- Breadcrumb --}}
         <div class="flex items-center gap-2 text-sm">
             <a href="{{ route('dashboard') }}" class="text-gray-500 transition hover:text-indigo-600">Dashboard</a>
@@ -299,3 +314,21 @@
 
     </div>
 @endsection
+{{-- Notification Auto Dismiss --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        ['success-notification', 'error-notification'].forEach(function(id) {
+            const notification = document.getElementById(id);
+
+            if (notification) {
+                setTimeout(function() {
+                    notification.classList.add('opacity-0');
+
+                    setTimeout(function() {
+                        notification.remove();
+                    }, 500);
+                }, 3000);
+            }
+        });
+    });
+</script>

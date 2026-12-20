@@ -37,10 +37,14 @@
                     Dashboard
                 </a>
 
-                <!-- Business Modules -->
-                <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
-                    Products <span class="float-right text-xs">Coming soon</span>
-                </div>
+                <!-- Products -->
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.products.index') }}"
+                        class="block rounded-lg px-4 py-3 text-sm font-medium transition
+                        {{ request()->routeIs('admin.products.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
+                        Products
+                    </a>
+                @endif
 
                 @if (auth()->user()->role === 'admin')
                     <a href="{{ route('admin.customers.index') }}"
@@ -67,12 +71,6 @@
                     <p class="mb-3 mt-8 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
                         Administration
                     </p>
-
-                    <a href="{{ route('admin.index') }}"
-                        class="block rounded-lg px-4 py-3 text-sm font-medium transition
-                        {{ request()->routeIs('admin.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
-                        Admin Panel
-                    </a>
 
                     <a href="{{ route('admin.users.index') }}"
                         class="block rounded-lg px-4 py-3 text-sm font-medium transition
@@ -142,9 +140,13 @@
                         Dashboard
                     </a>
 
-                    <span class="shrink-0 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-400">
-                        Products
-                    </span>
+                    @if (auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.products.index') }}"
+                            class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium
+                            {{ request()->routeIs('admin.products.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700' }}">
+                            Products
+                        </a>
+                    @endif
 
                     @if (auth()->user()->role === 'admin')
                         <a href="{{ route('admin.customers.index') }}"
@@ -168,12 +170,6 @@
 
                     <!-- Mobile Admin Only Menu -->
                     @if (auth()->user()->role === 'admin')
-                        <a href="{{ route('admin.index') }}"
-                            class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium
-                            {{ request()->routeIs('admin.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700' }}">
-                            Admin Panel
-                        </a>
-
                         <a href="{{ route('admin.users.index') }}"
                             class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium
                             {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700' }}">

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\CustomerController;
 
 // Public authentication routes: maximum 5 requests per minute.
 Route::middleware('throttle:5,1')->group(function () {
@@ -33,4 +34,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/products/{product}', [ProductController::class, 'update'])
         ->name('products.update.upload');
     Route::delete('/products/{product}', [ProductController::class, 'destroy']);
+
+    // Customer Management API
+    Route::get('/customers', [CustomerController::class, 'index']);
+    Route::get('/customers/{customer}', [CustomerController::class, 'show']);
+    Route::post('/customers', [CustomerController::class, 'store']);
+    Route::put('/customers/{customer}', [CustomerController::class, 'update']);
+    Route::patch('/customers/{customer}', [CustomerController::class, 'update']);
+    Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
 });

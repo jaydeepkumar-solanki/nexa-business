@@ -62,9 +62,9 @@
                     </a>
                 @endif
 
-                <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
+                {{-- <div class="rounded-lg px-4 py-3 text-sm text-gray-500">
                     Reports <span class="float-right text-xs">Coming soon</span>
-                </div>
+                </div> --}}
 
                 <!-- Admin Only Menu -->
                 @if (auth()->user()->role === 'admin')

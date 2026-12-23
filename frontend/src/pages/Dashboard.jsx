@@ -18,13 +18,20 @@ import {
     CheckCircle2,
     MoreHorizontal,
 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
 
 const navigation = [
-    { label: "Dashboard", icon: LayoutDashboard },
-    { label: "Products", icon: Package },
-    { label: "Customers", icon: Users },
-    { label: "Orders", icon: ShoppingCart },
-    { label: "User Management", icon: ShieldCheck },
+    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+    { label: "Products", icon: Package, path: "/products" },
+    { label: "Customers", icon: Users, path: "/customers" },
+    { label: "Orders", icon: ShoppingCart, path: "/orders" },
+    {
+        label: "User Management",
+        icon: ShieldCheck,
+        path: "/admin/users",
+        adminOnly: true,
+    },
 ];
 
 const stats = [
@@ -93,23 +100,23 @@ const orders = [
     },
 ];
 function Dashboard() {
-    const { user,loading } = useAuth();
-    if (loading) {
-        return (
-            <div className="flex min-h-screen items-center justify-center bg-app">
-                <div className="flex items-center gap-3 text-sm text-muted">
-                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
-                    Loading your workspace...
-                </div>
-            </div>
-        );
-    }
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
 
-    if (!user) {
-        return <Login />;
-    }
-    const [activePage, setActivePage] = useState("Dashboard");
     const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    const activePage =
+        navigation.find((item) => item.path === location.pathname)?.label ??
+        "Dashboard";
+
+    const handleLogout = async () => {
+        try {
+            await logout();
+        } finally {
+            navigate("/login", { replace: true });
+        }
+    };
 
     return (
         <div className="min-h-screen bg-app text-heading">
@@ -159,15 +166,14 @@ function Dashboard() {
                     <nav className="space-y-1">
                         {navigation
                             .filter(
-                                ({ label }) =>
-                                    label !== "User Management" ||
-                                    user?.role === "admin",
+                                (item) =>
+                                    !item.adminOnly || user?.role === "admin",
                             )
-                            .map(({ label, icon: Icon }) => (
+                            .map(({ label, icon: Icon, path }) => (
                                 <button
                                     key={label}
                                     onClick={() => {
-                                        setActivePage(label);
+                                        navigate(path);
                                         setSidebarOpen(false);
                                     }}
                                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
@@ -178,6 +184,7 @@ function Dashboard() {
                                 >
                                     <Icon size={19} strokeWidth={1.9} />
                                     {label}
+
                                     {activePage === label && (
                                         <span className="ml-auto h-5 w-1 rounded-full bg-brand-600" />
                                     )}
@@ -260,6 +267,15 @@ function Dashboard() {
                                 size={16}
                                 className="hidden text-muted sm:block"
                             />
+                        </button>
+
+                        {/* Logout Button */}
+                        <button
+                            onClick={handleLogout}
+                            className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                        >
+                            <LogOut size={17} />
+                            <span className="hidden sm:inline">Logout</span>
                         </button>
                     </div>
                 </header>

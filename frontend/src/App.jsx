@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Login from "./pages/login";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ModulePage from "./pages/ModulePage";
 
 function App() {
     return (
@@ -14,6 +15,36 @@ function App() {
                 {/* Authenticated routes */}
                 <Route element={<ProtectedRoute />}>
                     <Route path="/dashboard" element={<Dashboard />} />
+
+                    <Route
+                        path="/products"
+                        element={
+                            <ModulePage
+                                title="Products"
+                                description="Manage your product catalogue, pricing, stock and product images."
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="/customers"
+                        element={
+                            <ModulePage
+                                title="Customers"
+                                description="Manage customer profiles, contact information and account status."
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="/orders"
+                        element={
+                            <ModulePage
+                                title="Orders"
+                                description="Manage customer orders, order items, payments and order status."
+                            />
+                        }
+                    />
                 </Route>
 
                 {/* Admin-only routes */}

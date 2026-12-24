@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust Railway reverse proxy to detect HTTPS correctly
+        $middleware->trustProxies(at: '*');
+        
+        // Custom middleware aliases
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
         ]);

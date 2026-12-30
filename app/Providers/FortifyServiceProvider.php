@@ -35,6 +35,9 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::registerView(function () {
             return view("auth.register");
         });
+        Fortify::requestPasswordResetLinkView(function () {
+            return view('auth.forgot-password');
+        });
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
